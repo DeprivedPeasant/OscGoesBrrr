@@ -1,9 +1,18 @@
 import {AlertColor} from "@mui/material";
 
-export function getConnectionBubbleColor(
+export type ConnectionBubbleStatus = "ok" | "warning" | "error";
+
+// Wong palette: distinguishable under red-green color vision deficiency.
+export const connectionBubbleColors = {
+    ok: "#56B4E9",
+    warning: "#E69F00",
+    error: "#D55E00",
+} as const;
+
+export function getConnectionBubbleStatus(
     alerts: ReadonlyArray<{severity: AlertColor}>,
-): string {
-    if (alerts.some((alert) => alert.severity === "error")) return "error.main";
-    if (alerts.some((alert) => alert.severity === "warning")) return "warning.main";
-    return "success.main";
+): ConnectionBubbleStatus {
+    if (alerts.some((alert) => alert.severity === "error")) return "error";
+    if (alerts.some((alert) => alert.severity === "warning")) return "warning";
+    return "ok";
 }

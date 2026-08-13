@@ -3,7 +3,7 @@ import {Alert, AlertColor, Box, Checkbox, FormControlLabel, Stack, Typography} f
 import TextCommitInput from "../util/TextCommitInput";
 import MyAccordion from "../util/MyAccordion";
 import ConnectionBubble from "./ConnectionBubble";
-import {getConnectionBubbleColor} from "../../utils/connectionBubbleColor";
+import {getConnectionBubbleStatus} from "../../utils/connectionBubbleColor";
 import {useSettingsStateAtom} from "./SettingsStateAtomContext";
 import {type PrimitiveAtom, useAtom, useAtomValue} from "jotai";
 import {selectAtom} from "jotai/utils";
@@ -63,7 +63,7 @@ function IntifaceSettingsSection({
             onChange={onChange}
             summary={
                 <Stack direction="row" spacing={1} sx={{alignItems: 'center'}}>
-                    <ConnectionBubble color={getConnectionBubbleColor(alerts)} />
+                    <ConnectionBubble status={getConnectionBubbleStatus(alerts)} />
                     <Typography variant="h6">Intiface</Typography>
                 </Stack>
             }

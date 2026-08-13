@@ -11,7 +11,7 @@ import ConnectionBubble from "./ConnectionBubble";
 import {type Atom, type PrimitiveAtom, useAtom, useAtomValue, type WritableAtom} from "jotai";
 import {selectAtom} from "jotai/utils";
 import {focusKeyAtom, focusOptionalKeyAtom} from "../../utils/atomUtils";
-import {getConnectionBubbleColor} from "../../utils/connectionBubbleColor";
+import {getConnectionBubbleStatus} from "../../utils/connectionBubbleColor";
 import {useSettingsStateAtom} from "./SettingsStateAtomContext";
 
 const LEGACY_ALL_OUTPUT_ID = "intiface.imported.all";
@@ -130,7 +130,7 @@ function ConfiguredOutputRow({outputAtom, infoAtom, onDelete}: Props) {
             summary={
                 <Stack direction="row" sx={{width: '100%', alignItems: 'center', justifyContent: 'space-between'}}>
                     <Stack direction="row" spacing={1} sx={{alignItems: 'center'}}>
-                        <ConnectionBubble color={getConnectionBubbleColor(alerts)} />
+                        <ConnectionBubble status={getConnectionBubbleStatus(alerts)} />
                         <Typography variant="h6">{displayName}</Typography>
                     </Stack>
                     <Stack direction="row" spacing={1} sx={{alignItems: 'center'}}>
